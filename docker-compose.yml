@@ -52,6 +52,12 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   # ─── Celery Worker ───────────────────────────────────────────────────────────
@@ -73,6 +79,12 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workers.celery_app inspect ping -t 10"]
+      interval: 15s
+      timeout: 20s
+      retries: 8
+      start_period: 40s
     command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=4
 
   # ─── Celery Beat (scheduler) ─────────────────────────────────────────────────
@@ -102,7 +114,10 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
+      # Browser calls are same-origin (/api). This is the URL the Next server
+      # uses for rewrites, so it must be the compose service name, not localhost.
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      BACKEND_URL: http://backend:8000
     volumes:
       - ./frontend:/app
       - /app/node_modules
@@ -110,7 +125,14 @@ services:
     ports:
       - "3000:3000"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 30s
+      retries: 12
+      start_period: 40s
     command: npm run dev
 
 volumes:

@@ -1,0 +1,12 @@
+{
+  "name": "pdfinity-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:compose": "E2E_AGAINST_COMPOSE=1 playwright test",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

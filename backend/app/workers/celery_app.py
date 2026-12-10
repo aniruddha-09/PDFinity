@@ -23,6 +23,23 @@ celery_app.conf.update(
     task_acks_late=True,
     worker_prefetch_multiplier=1,
     result_expires=86400,  # 24 hours
+    # The API runs the task in-process when the broker is unreachable.
+    # Celery's default result-backend retry (~20s) would hold the HTTP
+    # request open before that fallback can start, so fail the connection fast.
+    task_publish_retry_policy={
+        "max_retries": 1,
+        "interval_start": 0,
+        "interval_step": 0.2,
+        "interval_max": 0.5,
+    },
+    result_backend_transport_options={
+        "retry_policy": {
+            "max_retries": 1,
+            "interval_start": 0,
+            "interval_step": 0,
+            "interval_max": 0,
+        }
+    },
 )
 
 # Celery Beat schedule (recurring tasks)
