@@ -113,6 +113,7 @@ export default function FileDropzone({
           accept={accept}
           multiple={multiple}
           onChange={handleFileSelect}
+          aria-label="Upload file"
           className="hidden"
         />
 

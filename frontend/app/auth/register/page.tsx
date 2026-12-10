@@ -56,12 +56,13 @@ export default function RegisterPage() {
             )}
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
+              <label htmlFor="full-name" className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
                 Full Name (Optional)
               </label>
               <div className="relative">
                 <User className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="full-name"
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
@@ -72,12 +73,13 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
+              <label htmlFor="email" className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
                 Email Address
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="email"
                   type="email"
                   required
                   value={email}
@@ -89,12 +91,13 @@ export default function RegisterPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
+              <label htmlFor="password" className="block text-xs font-mono font-bold uppercase tracking-wider text-neutral-300">
                 Password
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="password"
                   type="password"
                   required
                   minLength={6}

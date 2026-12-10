@@ -11,6 +11,8 @@ asyncpg==0.29.0
 # Auth
 python-jose[cryptography]==3.3.0
 passlib[bcrypt]==1.7.4
+# passlib 1.7.4 does not work with bcrypt>=4.1 (missing __about__, 72-byte probe).
+bcrypt==4.0.1
 
 # Validation
 pydantic==2.7.4
@@ -21,6 +23,8 @@ email-validator==2.2.0
 redis==5.0.7
 celery==5.4.0
 celery[redis]==5.4.0
+# kombu 5.7+ requires redis-py>=6.1, which conflicts with Celery 5.4's redis<6 extra.
+kombu==5.6.2
 
 # PDF Processing
 PyMuPDF==1.24.5

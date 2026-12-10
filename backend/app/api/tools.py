@@ -152,7 +152,18 @@ async def tool_organize(
     current_user: Optional[User] = Depends(get_optional_user),
 ):
     import json
-    order = json.loads(page_order) if page_order else []
+    try:
+        order = json.loads(page_order) if page_order else []
+    except json.JSONDecodeError:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="page_order must be a JSON array of 1-based page numbers.",
+        )
+    if not isinstance(order, list) or not all(isinstance(n, int) for n in order):
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="page_order must be a JSON array of 1-based page numbers.",
+        )
     job = await _upload_and_create_job([file], JobOperation.organize, {"page_order": order}, db, current_user)
     _dispatch(job, "app.tasks.pdf_tasks.organize_pdf", db)
     return _build_job_response(job, db)
